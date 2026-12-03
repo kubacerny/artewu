@@ -8,6 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://artewu.com',
+  trailingSlash: 'always',
   env: {
     schema: {
       // Google tag / GTM container ID. Override per environment via

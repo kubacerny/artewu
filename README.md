@@ -2,6 +2,16 @@
 
 Firemní web Artewu s.r.o. zaměřený na truhlářskou výrobu. Postavený na **Astro 6 + React 19 + Tailwind v4 + MDX**.
 
+## SEO a indexace
+
+- Kanonická varianta je HTTPS na `artewu.com` bez `www`; routy mají koncové lomítko.
+- Kanonické URL, Open Graph/Twitter metadata a strukturovaná data se generují
+  společně v [src/layouts/Layout.astro](src/layouts/Layout.astro).
+- Realizace mají vlastní náhledový obrázek a strukturovaná data `BlogPosting`
+  a `BreadcrumbList`.
+- Astro při buildu generuje `sitemap-index.xml`; `public/robots.txt` na něj
+  odkazuje a povoluje procházení všech veřejných stránek.
+
 ## 📁 Struktura projektu
 
 ```text
@@ -146,9 +156,9 @@ Po prvním nasazení (config zatím poslouchá jen na portu 80):
 
 ```bash
 # nginx
-sudo certbot --nginx -d artewu.com -d www.artewu.com
+sudo certbot --nginx --redirect -d artewu.com -d www.artewu.com
 # nebo apache
-sudo certbot --apache -d artewu.com -d www.artewu.com
+sudo certbot --apache --redirect -d artewu.com -d www.artewu.com
 ```
 
 Certbot si konfigurák sám upraví a obnovu si zařídí systémovým timerem.

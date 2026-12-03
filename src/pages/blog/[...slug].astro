@@ -30,9 +30,56 @@ const formattedDate = new Intl.DateTimeFormat('cs-CZ', {
   month: 'long',
   year: 'numeric',
 }).format(post.data.date);
+const articleImageURL = coverUrl ? new URL(coverUrl, Astro.site).href : undefined;
+const articleStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  inLanguage: 'cs-CZ',
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  image: articleImageURL ? [articleImageURL] : undefined,
+  articleSection: 'Truhlářství',
+  keywords: post.data.tags,
+  author: {
+    '@type': 'Organization',
+    name: 'Artewu s.r.o.',
+    url: 'https://artewu.com/',
+  },
+  publisher: { '@id': 'https://artewu.com/#business' },
+};
+const breadcrumbsStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://artewu.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Realizace', item: 'https://artewu.com/blog/' },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: post.data.title,
+      item: new URL(Astro.url.pathname, Astro.site).href,
+    },
+  ],
+};
 ---
 
-<Layout title={`${post.data.title} — Artewu s.r.o.`} description={post.data.description}>
+<Layout
+  title={`${post.data.title} — Artewu s.r.o.`}
+  description={post.data.description}
+  image={coverUrl}
+  type="article"
+  publishedTime={post.data.date}
+>
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(articleStructuredData).replace(/</g, '\\u003c')}
+  />
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(breadcrumbsStructuredData).replace(/</g, '\\u003c')}
+  />
   {/* Fixed edge arrows — left = newer, right = older */}
   {newerPost && (
     <a
@@ -90,8 +137,14 @@ const formattedDate = new Intl.DateTimeFormat('cs-CZ', {
         <section class="mt-12">
           <h2 class="font-serif text-2xl text-brand-900 mb-5">Galerie</h2>
           <div class="grid gap-4 sm:grid-cols-2">
-            {galleryUrls.map((src) => (
-              <img src={src} alt="" loading="lazy" class="rounded-xl shadow-sm w-full" />
+            {galleryUrls.map((src, index) => (
+              <img
+                src={src}
+                alt={`${post.data.title} – detail ${index + 1}`}
+                loading="lazy"
+                decoding="async"
+                class="rounded-xl shadow-sm w-full"
+              />
             ))}
           </div>
         </section>
