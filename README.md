@@ -5,6 +5,7 @@ Firemní web Artewu s.r.o. zaměřený na truhlářskou výrobu. Postavený na *
 ## SEO a indexace
 
 - Kanonická varianta je HTTPS na `artewu.com` bez `www`; routy mají koncové lomítko.
+  HTTP i `www` jsou na ni přesměrovány se stavem `308`.
 - Kanonické URL, Open Graph/Twitter metadata a strukturovaná data se generují
   společně v [src/layouts/Layout.astro](src/layouts/Layout.astro).
 - Realizace mají vlastní náhledový obrázek a strukturovaná data `BlogPosting`
@@ -156,12 +157,13 @@ Po prvním nasazení (config zatím poslouchá jen na portu 80):
 
 ```bash
 # nginx
-sudo certbot --nginx --redirect -d artewu.com -d www.artewu.com
+sudo certbot --nginx -d artewu.com -d www.artewu.com
 # nebo apache
-sudo certbot --apache --redirect -d artewu.com -d www.artewu.com
+sudo certbot --apache -d artewu.com -d www.artewu.com
 ```
 
-Certbot si konfigurák sám upraví a obnovu si zařídí systémovým timerem.
+Certbot doplní TLS do webserveru; přesměrování na HTTPS `308` už zajišťuje
+konfigurace repozitáře. Obnovu certifikátu si certbot zařídí systémovým timerem.
 
 ### Aktualizace obsahu (běžný redeploy)
 

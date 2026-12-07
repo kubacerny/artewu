@@ -127,3 +127,4 @@ log "Reloaduji ${SERVER}..."
 
 log "Hotovo. ${SITE} běží přes ${SERVER}."
 log "Tip: pro HTTPS spusť 'sudo certbot --${SERVER} -d ${SITE} -d www.${SITE}'."
+log "Konfigurace už poskytuje 308 přesměrování na https://${SITE}."
