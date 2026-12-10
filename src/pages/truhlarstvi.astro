@@ -160,12 +160,12 @@ const posts = (await getCollection('blog', ({ data }) => data.category === 'truh
   <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
     <div class="flex items-end justify-between mb-10">
       <h2 class="font-serif text-3xl text-brand-900">Vybrané realizace</h2>
-      <a href="/blog" class="text-brand-600 hover:text-brand-800 font-medium">Všechny →</a>
+      <a href="/blog/" class="text-brand-600 hover:text-brand-800 font-medium">Všechny →</a>
     </div>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => (
         <BlogCard
-          href={`/blog/${post.id}`}
+          href={`/blog/${post.id}/`}
           title={post.data.title}
           description={post.data.description}
           date={post.data.date}

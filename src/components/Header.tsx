@@ -4,9 +4,9 @@ type NavItem = { href: string; label: string };
 
 const NAV: NavItem[] = [
   { href: '/', label: 'Úvod' },
-  { href: '/truhlarstvi', label: 'Truhlářství' },
-  { href: '/blog', label: 'Realizace' },
-  { href: '/kontakt', label: 'Kontakt' },
+  { href: '/truhlarstvi/', label: 'Truhlářství' },
+  { href: '/blog/', label: 'Realizace' },
+  { href: '/kontakt/', label: 'Kontakt' },
 ];
 
 interface Props {

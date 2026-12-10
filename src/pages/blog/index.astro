@@ -26,7 +26,7 @@ const posts = (await getCollection('blog')).sort(
       {posts.map((post) => (
         <div>
           <BlogCard
-            href={`/blog/${post.id}`}
+            href={`/blog/${post.id}/`}
             title={post.data.title}
             description={post.data.description}
             date={post.data.date}
